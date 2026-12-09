@@ -19,20 +19,14 @@ class ContaBancaria{
     }
 
     private void validationContaBancaria(BigDecimal saldo){
-        if(saldo == null){
-            throw new IllegalArgumentException("Saldo não pode ser um valor nulo");
-        }
-        if (saldo.compareTo(BigDecimal.ZERO) < 0) {
-            throw new IllegalArgumentException("Saldo não pode ser um valor negativo");
+        if(saldo == null || saldo.compareTo(BigDecimal.ZERO) < 0){
+            throw new IllegalArgumentException("Saldo deve ser um valor positivo");
         }
     }
-
+    
     public void depositar(BigDecimal valor) {
-        if(valor == null){
-            throw new IllegalArgumentException("Deposito não pode ser um valor nulo");
-        }
-        if (valor.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("Deposite um valor maior que zero");
+        if(valor == null || valor.compareTo(BigDecimal.ZERO) <= 0){
+            throw new IllegalArgumentException("Saldo deve ser um valor positivo");
         }
         this.saldo = this.saldo.add(valor);
         System.out.println("Deposito efetuado com sucesso!");
