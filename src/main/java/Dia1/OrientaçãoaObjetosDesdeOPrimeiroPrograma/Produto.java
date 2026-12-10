@@ -9,7 +9,7 @@ final class Produto {
         this.nome = nome;
         this.estoque = estoque;
     }
-    void reservar(int quantidade) {
+    public void reservar(int quantidade) {
         if (quantidade <= 0 || quantidade > estoque)
             throw new IllegalArgumentException("Reserva inválida");
         estoque -= quantidade;
