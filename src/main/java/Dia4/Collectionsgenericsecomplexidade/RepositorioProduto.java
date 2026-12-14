@@ -4,9 +4,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class RepositorioProduto{
-    private static final HashMap<String, Produto> produtos = new HashMap<>();
         
-    // private final Map<String, Produto> produtos = new HashMap<>();
+    private final Map<String, Produto> produtos = new HashMap<>();
     
     public void cadastrar(Produto produto) {
         
