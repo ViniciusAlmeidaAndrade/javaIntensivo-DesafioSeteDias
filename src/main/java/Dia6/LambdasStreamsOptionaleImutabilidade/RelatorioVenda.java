@@ -1,7 +1,12 @@
 package Dia6.LambdasStreamsOptionaleImutabilidade;
 
 import java.math.BigDecimal;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class RelatorioVenda {
     public List<Venda> filtarValorVenda(List<Venda> vendas) {
@@ -28,9 +33,23 @@ public class RelatorioVenda {
     }
 
     public BigDecimal calcularTotal(List<Venda> vendas){
-        return  vendas.stream()
-        .map(venda -> vendas.total())
+        return vendas.stream()
+        .map(venda -> venda.total())
         .reduce(BigDecimal.ZERO, BigDecimal::add);
-        .toList();
+    }
+
+    public Map<String, List<Venda>> agruparPorCategoria(List<Venda> vendas){
+        return vendas.stream()
+        .collect(Collectors.groupingBy(Venda::categoria));
+    }
+
+    public Optional<Venda> vendaMaiorValor(List<Venda> vendas){
+        return vendas.stream()
+        .max(Comparator.comparing (Venda::total));
+    }
+
+    public Stream<Venda> ordenarValor(List<Venda> vendas){
+        return vendas.stream()
+        .sorted(Comparator.comparing (Venda::total));
     }
 }
