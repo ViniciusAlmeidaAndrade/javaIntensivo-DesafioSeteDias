@@ -12,7 +12,5 @@ record Venda(String categoria, BigDecimal total) {
             throw new IllegalArgumentException("Total inválido");
         }
     }
-
 }
-
-    
+   
