@@ -1,10 +1,11 @@
 package Dia7.miniOrder.infra;
 
-import Dia7.miniOrder.portas.PedidoRepository;
-import Dia7.miniOrder.dominio;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
-import java.util.HashMap;
+
+import Dia7.miniOrder.dominio.Pedido;
+import Dia7.miniOrder.portas.PedidoRepository;
 
 public class PedidoRepositoryEmMemoria implements PedidoRepository{
     
@@ -12,7 +13,11 @@ public class PedidoRepositoryEmMemoria implements PedidoRepository{
 
     @Override
     public Pedido salvar(Pedido pedido){
-        pedidos.put(pedido.UUID, pedido);
+        pedidos.put(pedido.id(), pedido);
         return pedido;
+    }
+    @Override
+    public Pedido buscarPorId(UUID id){
+        return pedidos.get(id);
     }
 }

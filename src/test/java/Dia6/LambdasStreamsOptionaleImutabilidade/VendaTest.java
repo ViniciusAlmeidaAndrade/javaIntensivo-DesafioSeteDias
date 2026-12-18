@@ -4,14 +4,12 @@ import java.math.BigDecimal;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-
 import org.junit.jupiter.api.Test;
 
 
 public class VendaTest {
- 
+
     @Test
-    
     void deveRejeitarCategoriaVazia() {
         assertThrows(IllegalArgumentException.class,
             () -> new Venda("", new BigDecimal("100.00"))
