@@ -1,41 +1,30 @@
 package Dia7.miniOrder.infra;
 
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import org.junit.jupiter.api.Test;
 
-// import Dia7.miniOrder.dominio.Pedido;
-import Dia7.miniOrder.portas.PedidoRepository;
+import Dia7.miniOrder.dominio.Pedido;
 
-public class PedidoRepositoryEmMemoriaTest implements PedidoRepository{
+
+public class PedidoRepositoryEmMemoriaTest {
     
     @Test
     void deveSalvarEPermitirBuscarPedido() {
-        // buscarPorId(id);
-
+        Pedido pedido = new Pedido();
+        UUID pedidoId = pedido.id();
+        PedidoRepositoryEmMemoria pedidoRepositoryEmMemoria = new PedidoRepositoryEmMemoria();
+        assertEquals(pedidoRepositoryEmMemoria.salvar(pedido), pedidoRepositoryEmMemoria.buscarPorId(pedidoId));
     }
     
+    @Test
+    void deveRetornarNuloQuandoPedidoNaoExistir(){
+        PedidoRepositoryEmMemoria pedidoRepositoryEmMemoria = new PedidoRepositoryEmMemoria();
+        Pedido pedido = new Pedido();
+        UUID pedidoId = pedido.id();
+        assertNull(pedidoRepositoryEmMemoria.buscarPorId(pedidoId));
+    }
     
-    // @Test
-    // void deveRejeitarCategoriaVazia() {
-    //     assertThrows(IllegalArgumentException.class,
-    //         () -> new Venda("", new BigDecimal("100.00"))
-    //     );
-    // }
-
-    // @Test
-    // void deveCriarCategoriaValorValido() {
-    //     Venda vendaTest = new Venda("Eletronico", new BigDecimal("100.00"));
-    //     assertEquals("Eletronico", vendaTest.categoria());
-    //     assertEquals(0, new BigDecimal("100.00").compareTo(vendaTest.total()));
-    // }
-    
-
-    // @Override
-    // public Pedido salvar(Pedido pedido){
-    //     pedidos.put(pedido.id(), pedido);
-    //     return pedido;
-    // }
-    // @Override
-    // public Pedido buscarPorId(UUID id){
-    //     return pedidos.get(id);
-    // }
 }

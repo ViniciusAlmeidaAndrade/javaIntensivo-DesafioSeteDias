@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 
 public class VendaTest {
 
+    
     @Test
     void deveRejeitarCategoriaVazia() {
         assertThrows(IllegalArgumentException.class,
@@ -22,7 +23,6 @@ public class VendaTest {
         assertEquals("Eletronico", vendaTest.categoria());
         assertEquals(0, new BigDecimal("100.00").compareTo(vendaTest.total()));
     }
-
     @Test
     void deveRejeitarValorNegativo() {
         assertThrows(IllegalArgumentException.class,

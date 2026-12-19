@@ -1,6 +1,5 @@
 package Dia7.miniOrder.dominio;
 
-
-public class EstadoPedido {
+public class ItemTest {
 
 }

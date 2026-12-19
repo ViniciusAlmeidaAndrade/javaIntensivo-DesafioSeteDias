@@ -4,7 +4,7 @@ import java.util.UUID;
 
 import Dia7.miniOrder.dominio.Pedido;
 
-public interface PedidoRepository {
+public interface PedidoRepositoryTest {
     Pedido salvar(Pedido pedido);
     Pedido buscarPorId(UUID id);
 }
