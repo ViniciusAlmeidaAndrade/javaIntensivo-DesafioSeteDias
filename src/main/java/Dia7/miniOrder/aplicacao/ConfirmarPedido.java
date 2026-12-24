@@ -1,5 +1,8 @@
 package Dia7.miniOrder.aplicacao;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import Dia7.miniOrder.dominio.Item;
 import Dia7.miniOrder.dominio.Pedido;
 import Dia7.miniOrder.dominio.Produto;
@@ -13,24 +16,37 @@ public class ConfirmarPedido {
     }
     
     public Pedido executar(Pedido pedido){
+        Map<String, Integer> qtdPorSku = new HashMap<>();
+        Map<String, Produto> produtos = new HashMap<>();
+        
         for(Item item : pedido.itens()){
-            Produto produto = item.produto();
-            int quantidade = item.quantidade();
+            String sku = item.produto().sku();
+            int atual = qtdPorSku.getOrDefault(sku, 0);
+            qtdPorSku.put(sku, atual + item.quantidade());
+            produtos.put(sku, item.produto());
+        }
+
+        for(Map.Entry<String, Integer> entry : qtdPorSku.entrySet()){
+            String sku = entry.getKey();
+            int quantidadeTotal = entry.getValue();
+            Produto produtoRetornado = produtos.get(sku);
+            int estoqueDisponivel = produtoRetornado.estoque();
             
-            if (produto.estoque() < quantidade) {
+            if (quantidadeTotal > estoqueDisponivel){
                 throw new IllegalArgumentException("Estoque insuficiente");
             }
         }
-        
-        for(Item item : pedido.itens()){
-            Produto produto = item.produto();
-            int quantidade = item.quantidade();
 
-            produto.baixarEstoque(quantidade);            
+        pedido.confirmar();
+        
+        for(Map.Entry<String, Integer> entry : qtdPorSku.entrySet()){
+            String sku = entry.getKey();
+            Produto produtoRetornado = produtos.get(sku);
+            int quantidadeTotal = entry.getValue();
+            
+            produtoRetornado.baixarEstoque(quantidadeTotal);
         }
         
-        pedido.confirmar();
-
         return pedidoRepository.salvar(pedido);
     }
 }
