@@ -20,7 +20,7 @@ public class CatalogoEmMemoria implements Catalogo{
         if (produtoExistente != null) {
             throw new IllegalArgumentException("SKU já cadastrado");
         }
-        return produtos.putIfAbsent(produto.sku(), produto);
+        return produto;
     }
 
     @Override
