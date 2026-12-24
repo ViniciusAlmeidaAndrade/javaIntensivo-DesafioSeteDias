@@ -62,7 +62,7 @@ public class Pedido {
 
     public void cancelar(){        
         if (estado != EstadoPedido.ABERTO) {
-            throw new IllegalArgumentException("Não pode confirmar um pedido confirmado ou cancelado");
+            throw new IllegalArgumentException("O pedido só pode ser cancelado enquanto estiver ABERTO");
         }
 
         estado = EstadoPedido.CANCELADO;
